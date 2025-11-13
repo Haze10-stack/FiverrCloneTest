@@ -30,19 +30,25 @@ function Register() {
     });
   };
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const url = await upload(file);
-    try {
-      await newRequest.post("/auth/register", {
-        ...user,
-        img: url,
-      });
-      navigate("/")
-    } catch (err) {
-      console.log(err);
+  const url = await upload(file);
+  try {
+    await newRequest.post("/auth/register", {
+      ...user,
+      img: url,
+    });
+    navigate("/");
+  } catch (err) {
+    console.log(err);
+    // Show user-friendly error message
+    if (err.response?.data?.includes("duplicate key")) {
+      alert("Username or email already exists. Please use a different one.");
+    } else {
+      alert("Registration failed. Please try again.");
     }
-  };
+  }
+};
   return (
     <div className="register">
       <form onSubmit={handleSubmit}>

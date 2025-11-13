@@ -13,6 +13,8 @@ import cors from "cors";
 
 const app = express();
 dotenv.config();
+dotenv.config();
+console.log("MONGO URI:", process.env.MONGO); // Add this line to test
 mongoose.set("strictQuery", true);
 
 const connect = async () => {
